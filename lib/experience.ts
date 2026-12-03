@@ -1,7 +1,8 @@
-// Operations roles are copied from forward-software/lib/about.ts: keep the two in step.
-// Development roles and qualifications follow Andy's CV (December 2026).
+// Follows Andy's CV (December 2026). The operations roles are deliberately shorter than
+// on forwardsoftware.co.nz: this site is for employers and leads with development work.
 
-export type Role = { company: string; title: string; summary: string; dates?: string };
+export type Role = { company: string; title: string; dates: string; summary: string };
+export type PastRole = { company: string; title: string; dates: string };
 export type Qualification = {
   institution: string;
   title: string;
@@ -25,7 +26,7 @@ export const developmentRoles: readonly Role[] = [
     title: "Full Stack Developer Intern",
     dates: "Oct 2025 – Dec 2025",
     summary:
-      "Led the migration of NZMAI, a mortgage services platform, from Bubble.io to Next.js and Supabase: a new PostgreSQL schema with the legacy data moved across, role-based access, the calculator tools and a Vercel deployment pipeline.",
+      "Led the migration of NZMAI, a mortgage services platform, from Bubble.io to Next.js and Supabase. The NZMAI project above has the detail.",
   },
 ];
 
@@ -49,30 +50,22 @@ export const qualifications: readonly Qualification[] = [
   },
 ];
 
-/** Same order as the About section on forwardsoftware.co.nz. */
-export const operationsRoles: readonly Role[] = [
+/** Newest first. Dates and titles from the CV. */
+export const operationsRoles: readonly PastRole[] = [
+  { company: "Fonterra", title: "Process Operator", dates: "Nov 2022 – Mar 2025" },
   {
-    company: "Fonterra",
-    title: "Process Operator",
-    summary:
-      "Worked on the production floor to strict quality standards, recording work in SAP, where every minute of downtime costs money.",
-  },
-  {
-    company: "New Zealand Ministry of Foreign Affairs & Trade",
+    company: "Ministry of Foreign Affairs & Trade",
     title: "Business Process Coordinator",
-    summary:
-      "Coordinated workflows between teams and stakeholders, and built SharePoint pages to make the work easier to find and follow.",
-  },
-  {
-    company: "Scania NZ",
-    title: "Parts Administrator, then Warehouse Lead",
-    summary:
-      "One of the main contacts on parts for dealers, workshops, fleet customers and Scania's factories worldwide. Then, as Warehouse Lead, helped move the national parts warehouse from Wellington to Auckland in 2020.",
+    dates: "Sep 2021 – Feb 2022",
   },
   {
     company: "Suncorp NZ",
-    title: "Operations Consultant",
-    summary:
-      "Dug into legacy data and large datasets to work out what had actually happened, and why.",
+    title: "Life Policy Operations Consultant",
+    dates: "May 2021 – Sep 2021",
+  },
+  {
+    company: "Scania NZ",
+    title: "Warehouse Lead, previously Parts Administrator",
+    dates: "May 2019 – Dec 2020",
   },
 ];
