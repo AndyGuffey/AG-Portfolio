@@ -1,13 +1,15 @@
 import { describe, expect, it } from "vitest";
-import { allProjects, featuredProjects } from "@/lib/projects";
+import { allProjects, featuredProjects, otherProjects } from "@/lib/projects";
 
 describe("projects", () => {
-  it("gives every project at least one link, all over https", () => {
+  it("serves every link over https", () => {
     for (const project of allProjects) {
-      const links = Object.values(project.links);
-      expect(links.length, project.name).toBeGreaterThan(0);
-      for (const link of links) expect(link).toMatch(/^https:\/\//);
+      for (const link of Object.values(project.links)) expect(link).toMatch(/^https:\/\//);
     }
+  });
+
+  it("gives every smaller project a link to its code", () => {
+    for (const project of otherProjects) expect(project.links.code, project.name).toBeDefined();
   });
 
   it("sends case studies to forwardsoftware.co.nz rather than copying them", () => {
@@ -20,10 +22,11 @@ describe("projects", () => {
     }
   });
 
-  it("shows a screenshot with alt text for every featured project", () => {
+  it("gives every screenshot a local path and real alt text", () => {
     for (const project of featuredProjects) {
-      expect(project.image?.src, project.name).toMatch(/^\//);
-      expect(project.image?.alt.length, project.name).toBeGreaterThan(20);
+      if (!project.image) continue;
+      expect(project.image.src, project.name).toMatch(/^\//);
+      expect(project.image.alt.length, project.name).toBeGreaterThan(20);
     }
   });
 

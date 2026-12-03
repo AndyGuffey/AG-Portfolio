@@ -1,7 +1,7 @@
 export type ProjectLinks = {
   /** Full write-up on forwardsoftware.co.nz. */
   caseStudy?: string;
-  /** A running demo, ideally on its own subdomain. */
+  /** The running site or demo. A demo ideally has its own subdomain. */
   live?: string;
   code?: string;
 };
@@ -20,8 +20,20 @@ const caseStudy = (slug: string) =>
   `https://www.forwardsoftware.co.nz/work/${slug}`;
 const repo = (name: string) => `https://github.com/AndyGuffey/${name}`;
 
-/** Larger cards with a screenshot. Client work links to its case study. */
+/**
+ * Larger cards, newest first. Client work links to its case study once it has one.
+ * A project without an image shows no media; add one (or a demo video) when it exists.
+ */
 export const featuredProjects: readonly Project[] = [
+  {
+    slug: "lightly-used",
+    label: "Client build · In alpha",
+    name: "Lightly Used",
+    summary:
+      "An equipment rental app for a NZ film and TV lighting hire business, covering the whole job from quote request to GST invoice. Smart Import reads screenshots of quote-request emails with in-browser OCR and matches them to the catalogue, flagging uncertain fields rather than guessing. Postgres row-level security keeps each business's data apart, and a locked availability check prevents double-booking.",
+    tech: ["Next.js 16", "TypeScript", "React 19", "Supabase", "Tailwind CSS", "TanStack Query", "Vitest", "Vercel"],
+    links: {},
+  },
   {
     slug: "nzmai",
     label: "Platform migration · Lead developer",
@@ -29,7 +41,7 @@ export const featuredProjects: readonly Project[] = [
     summary:
       "Led the move of NZMAI, a resource platform for NZ mortgage advisers, from Bubble.io to Next.js and Supabase: a new database, role-based access enforced in the database itself, and 13 calculator tools moved across.",
     tech: ["Next.js", "TypeScript", "Supabase", "PostgreSQL", "Tailwind CSS", "Vercel"],
-    links: { caseStudy: caseStudy("nzmai") },
+    links: { live: "https://nzmai.co.nz", caseStudy: caseStudy("nzmai") },
     image: {
       src: "/work/nzmai.webp",
       alt: "The rebuilt NZMAI resource directory: a search bar with category and tag filters above cards for NZ lenders",
@@ -50,7 +62,7 @@ export const featuredProjects: readonly Project[] = [
   },
 ];
 
-/** Compact list of public repos. Add `live` when a demo has its own subdomain. */
+/** Smaller projects: a compact list of public repos. Add `live` when a demo has its own subdomain. */
 export const otherProjects: readonly Project[] = [
   {
     slug: "llm-vs-slm-cv-extraction",
@@ -60,23 +72,6 @@ export const otherProjects: readonly Project[] = [
       "Compares a large and a small language model at parsing CVs into structured profile fields.",
     tech: ["Python"],
     links: { code: repo("llm-vs-slm-cv-extraction") },
-  },
-  {
-    slug: "tinabot",
-    label: "AI assistant",
-    name: "TinaBot",
-    summary: "An AI-powered insurance policy assistant.",
-    tech: ["JavaScript"],
-    links: { code: repo("TinaBot-Mission-04") },
-  },
-  {
-    slug: "station-finder",
-    label: "Full-stack app · Team of two",
-    name: "Z Energy station finder",
-    summary:
-      "Find Z Energy stations, see their services and get the nearest one to you, with a responsive design and geolocation. Built with Noor Quadir Hoseyn.",
-    tech: ["MongoDB", "Express", "React", "Node.js"],
-    links: { code: repo("Mission-05-p2") },
   },
 ];
 
