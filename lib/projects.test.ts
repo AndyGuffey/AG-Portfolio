@@ -8,7 +8,7 @@ describe("projects", () => {
     }
   });
 
-  it("gives every course project a link to its code", () => {
+  it("gives every smaller project a link to its code", () => {
     for (const project of otherProjects) expect(project.links.code, project.name).toBeDefined();
   });
 

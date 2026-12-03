@@ -62,7 +62,7 @@ export function ProjectsSection() {
           eyebrow="Projects"
           headingId="projects-heading"
           title="Things I've built"
-          description="Client work first, with case studies on the Forward Software site, then the projects I built while studying at Mission Ready."
+          description="Client work first, with case studies on the Forward Software site, then a smaller project from my GitHub."
           className="mb-16 md:mb-24"
         />
 
@@ -117,7 +117,7 @@ export function ProjectsSection() {
           id="more-projects-heading"
           className="mt-20 font-mono text-xs uppercase tracking-[0.2em] text-subtle"
         >
-          Course projects
+          Also on GitHub
         </h3>
         <ul
           aria-labelledby="more-projects-heading"

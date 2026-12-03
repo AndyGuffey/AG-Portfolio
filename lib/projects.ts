@@ -62,7 +62,7 @@ export const featuredProjects: readonly Project[] = [
   },
 ];
 
-/** Mission Ready course projects: a compact list of public repos. Add `live` when a demo has its own subdomain. */
+/** Smaller projects: a compact list of public repos. Add `live` when a demo has its own subdomain. */
 export const otherProjects: readonly Project[] = [
   {
     slug: "llm-vs-slm-cv-extraction",
@@ -72,23 +72,6 @@ export const otherProjects: readonly Project[] = [
       "Compares a large and a small language model at parsing CVs into structured profile fields.",
     tech: ["Python"],
     links: { code: repo("llm-vs-slm-cv-extraction") },
-  },
-  {
-    slug: "tinabot",
-    label: "AI assistant",
-    name: "TinaBot",
-    summary: "An AI-powered insurance policy assistant.",
-    tech: ["JavaScript"],
-    links: { code: repo("TinaBot-Mission-04") },
-  },
-  {
-    slug: "station-finder",
-    label: "Full-stack app · Team of two",
-    name: "Z Energy station finder",
-    summary:
-      "Find Z Energy stations, see their services and get the nearest one to you, with a responsive design and geolocation. Built with Noor Quadir Hoseyn.",
-    tech: ["MongoDB", "Express", "React", "Node.js"],
-    links: { code: repo("Mission-05-p2") },
   },
 ];
 
