@@ -5,9 +5,10 @@ import { FadeInOnScroll } from "@/components/ui/FadeInOnScroll";
 import { featuredProjects, otherProjects, type Project } from "@/lib/projects";
 import { siteConfig } from "@/lib/site";
 
+/** Display order: the running thing first, then the write-up, then the code. */
 const linkLabels = {
+  live: "Visit the live site",
   caseStudy: "Read the case study",
-  live: "Live demo",
   code: "Code",
 } as const;
 

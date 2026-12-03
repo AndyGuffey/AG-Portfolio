@@ -1,7 +1,7 @@
 export type ProjectLinks = {
   /** Full write-up on forwardsoftware.co.nz. */
   caseStudy?: string;
-  /** A running demo, ideally on its own subdomain. */
+  /** The running site or demo. A demo ideally has its own subdomain. */
   live?: string;
   code?: string;
 };
@@ -41,7 +41,7 @@ export const featuredProjects: readonly Project[] = [
     summary:
       "Led the move of NZMAI, a resource platform for NZ mortgage advisers, from Bubble.io to Next.js and Supabase: a new database, role-based access enforced in the database itself, and 13 calculator tools moved across.",
     tech: ["Next.js", "TypeScript", "Supabase", "PostgreSQL", "Tailwind CSS", "Vercel"],
-    links: { caseStudy: caseStudy("nzmai") },
+    links: { live: "https://nzmai.co.nz", caseStudy: caseStudy("nzmai") },
     image: {
       src: "/work/nzmai.webp",
       alt: "The rebuilt NZMAI resource directory: a search bar with category and tag filters above cards for NZ lenders",
