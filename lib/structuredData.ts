@@ -34,6 +34,8 @@ export function profilePageJsonLd(): JsonLdNode {
       },
       worksFor: {
         "@type": "Organization",
+        // Same @id as the Organization on forwardsoftware.co.nz, so both sites describe one business.
+        "@id": `${siteConfig.business.url}/#organization`,
         name: siteConfig.business.name,
         url: siteConfig.business.url,
       },
