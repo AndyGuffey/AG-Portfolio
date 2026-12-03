@@ -12,6 +12,15 @@ export type Qualification = {
 /** Newest first. */
 export const developmentRoles: readonly Role[] = [
   {
+    // Shortened from Andy's LinkedIn description, which Datacom approved. Don't add
+    // internal names or figures from the CV.
+    company: "Datacom",
+    title: "AI Product Engineering Intern",
+    dates: "Sep 2026 – Nov 2026",
+    summary:
+      "Worked across product research and engineering on Datacom's internal AI enablement work. Ran stakeholder interviews that shifted the project from model benchmarking to practical, task-first guidance, then co-planned and built the UX redesign of an internal AI platform, owning its onboarding and access journeys.",
+  },
+  {
     company: "Riverhorse Technologies",
     title: "Full Stack Developer Intern",
     dates: "Oct 2025 – Dec 2025",
