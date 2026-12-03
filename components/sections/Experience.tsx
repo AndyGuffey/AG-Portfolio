@@ -1,0 +1,103 @@
+import { SectionHeader } from "@/components/ui/SectionHeader";
+import { ExternalLink } from "@/components/ui/ExternalLink";
+import { operationsRoles, qualifications } from "@/lib/experience";
+import { siteConfig } from "@/lib/site";
+
+export function ExperienceSection() {
+  return (
+    <section
+      id="experience"
+      aria-labelledby="experience-heading"
+      className="scroll-mt-20 border-b border-line"
+    >
+      <div className="mx-auto max-w-[1400px] px-4 py-24 md:px-8 md:py-32">
+        <SectionHeader
+          index="02"
+          eyebrow="Experience"
+          headingId="experience-heading"
+          title="Operations first, then code"
+          description="I spent years inside the systems businesses run on before I started building them. Now I run Forward Software, my development and technical consulting business."
+          layout="aside"
+          className="mb-16 md:mb-24"
+        />
+
+        <div className="grid grid-cols-1 gap-12 md:grid-cols-12">
+          <div className="md:col-span-4">
+            <h3
+              id="qualifications-heading"
+              className="font-mono text-xs uppercase tracking-[0.2em] text-subtle"
+            >
+              Qualifications
+            </h3>
+            <ol
+              aria-labelledby="qualifications-heading"
+              className="mt-4 divide-y divide-line border-y border-line"
+            >
+              {qualifications.map((qualification) => (
+                <li key={qualification.title} className="flex flex-col gap-1 py-3">
+                  <span className="text-sm text-text">{qualification.title}</span>
+                  <span className="font-mono text-xs text-subtle">
+                    <span className="text-brand">{qualification.institution}</span>
+                    {" · "}
+                    {qualification.year}
+                  </span>
+                </li>
+              ))}
+            </ol>
+          </div>
+
+          <div className="md:col-span-7 md:col-start-6">
+            <div className="rounded-[2rem] border border-line bg-surface p-8">
+              <p className="font-mono text-xs uppercase tracking-[0.2em] text-brand">
+                Now
+              </p>
+              <p className="mt-2 text-lg font-semibold tracking-tight text-text">
+                {siteConfig.business.name}
+              </p>
+              <p className="mt-2 text-sm leading-relaxed text-muted">
+                Internal tools, automation and MVPs for NZ businesses and founders.
+              </p>
+              <ExternalLink
+                href={siteConfig.business.url}
+                className="mt-4 text-sm text-muted underline decoration-line-strong underline-offset-4 hover:text-text"
+              >
+                forwardsoftware.co.nz
+              </ExternalLink>
+            </div>
+
+            <h3
+              id="before-code-heading"
+              className="mt-16 text-xl font-semibold tracking-tight text-text"
+            >
+              Before I wrote code
+            </h3>
+            <ol
+              aria-labelledby="before-code-heading"
+              className="mt-6 grid grid-cols-1 gap-8 sm:grid-cols-2"
+            >
+              {operationsRoles.map((role) => (
+                <li key={role.company} className="border-t border-line-strong pt-5">
+                  <p className="font-mono text-xs uppercase tracking-[0.2em] text-brand">
+                    {role.company}
+                  </p>
+                  <p className="mt-2 text-lg font-semibold tracking-tight text-text">
+                    {role.title}
+                  </p>
+                  <p className="mt-2 text-sm leading-relaxed text-muted">
+                    {role.summary}
+                  </p>
+                </li>
+              ))}
+            </ol>
+            <ExternalLink
+              href={siteConfig.linkedInUrl}
+              className="mt-8 text-sm text-muted underline decoration-line-strong underline-offset-4 hover:text-text"
+            >
+              Full work history on LinkedIn
+            </ExternalLink>
+          </div>
+        </div>
+      </div>
+    </section>
+  );
+}
