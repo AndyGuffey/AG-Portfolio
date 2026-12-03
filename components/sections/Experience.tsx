@@ -1,7 +1,26 @@
 import { SectionHeader } from "@/components/ui/SectionHeader";
 import { ExternalLink } from "@/components/ui/ExternalLink";
-import { operationsRoles, qualifications } from "@/lib/experience";
+import { developmentRoles, operationsRoles, qualifications, type Role } from "@/lib/experience";
 import { siteConfig } from "@/lib/site";
+
+function RoleList({ roles, headingId }: { roles: readonly Role[]; headingId: string }) {
+  return (
+    <ol aria-labelledby={headingId} className="mt-6 grid grid-cols-1 gap-8 sm:grid-cols-2">
+      {roles.map((role) => (
+        <li key={role.company} className="border-t border-line-strong pt-5">
+          <p className="font-mono text-xs uppercase tracking-[0.2em] text-brand">
+            {role.company}
+          </p>
+          <p className="mt-2 text-lg font-semibold tracking-tight text-text">{role.title}</p>
+          {role.dates ? (
+            <p className="mt-1 font-mono text-xs text-subtle">{role.dates}</p>
+          ) : null}
+          <p className="mt-2 text-sm leading-relaxed text-muted">{role.summary}</p>
+        </li>
+      ))}
+    </ol>
+  );
+}
 
 export function ExperienceSection() {
   return (
@@ -15,8 +34,8 @@ export function ExperienceSection() {
           index="02"
           eyebrow="Experience"
           headingId="experience-heading"
-          title="Operations first, then code"
-          description="I spent years inside the systems businesses run on before I started building them. Now I run Forward Software, my development and technical consulting business."
+          title="From operations to AI product engineering"
+          description="Years inside the systems businesses run on, then development placements and client builds. Now I run Forward Software, my development and technical consulting business."
           layout="aside"
           className="mb-16 md:mb-24"
         />
@@ -36,6 +55,9 @@ export function ExperienceSection() {
               {qualifications.map((qualification) => (
                 <li key={qualification.title} className="flex flex-col gap-1 py-3">
                   <span className="text-sm text-text">{qualification.title}</span>
+                  {qualification.note ? (
+                    <span className="text-xs text-muted">{qualification.note}</span>
+                  ) : null}
                   <span className="font-mono text-xs text-subtle">
                     <span className="text-brand">{qualification.institution}</span>
                     {" · "}
@@ -66,29 +88,20 @@ export function ExperienceSection() {
             </div>
 
             <h3
+              id="development-heading"
+              className="mt-16 text-xl font-semibold tracking-tight text-text"
+            >
+              Development
+            </h3>
+            <RoleList roles={developmentRoles} headingId="development-heading" />
+
+            <h3
               id="before-code-heading"
               className="mt-16 text-xl font-semibold tracking-tight text-text"
             >
               Before I wrote code
             </h3>
-            <ol
-              aria-labelledby="before-code-heading"
-              className="mt-6 grid grid-cols-1 gap-8 sm:grid-cols-2"
-            >
-              {operationsRoles.map((role) => (
-                <li key={role.company} className="border-t border-line-strong pt-5">
-                  <p className="font-mono text-xs uppercase tracking-[0.2em] text-brand">
-                    {role.company}
-                  </p>
-                  <p className="mt-2 text-lg font-semibold tracking-tight text-text">
-                    {role.title}
-                  </p>
-                  <p className="mt-2 text-sm leading-relaxed text-muted">
-                    {role.summary}
-                  </p>
-                </li>
-              ))}
-            </ol>
+            <RoleList roles={operationsRoles} headingId="before-code-heading" />
             <ExternalLink
               href={siteConfig.linkedInUrl}
               className="mt-8 text-sm text-muted underline decoration-line-strong underline-offset-4 hover:text-text"

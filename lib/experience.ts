@@ -1,23 +1,41 @@
-// Copied from forward-software/lib/about.ts. Keep the two in step.
+// Operations roles are copied from forward-software/lib/about.ts: keep the two in step.
+// Development roles and qualifications follow Andy's CV (December 2026).
 
-export type Role = { company: string; title: string; summary: string };
-export type Qualification = { institution: string; title: string; year: string };
+export type Role = { company: string; title: string; summary: string; dates?: string };
+export type Qualification = {
+  institution: string;
+  title: string;
+  year: string;
+  note?: string;
+};
+
+/** Newest first. */
+export const developmentRoles: readonly Role[] = [
+  {
+    company: "Riverhorse Technologies",
+    title: "Full Stack Developer Intern",
+    dates: "Oct 2025 – Dec 2025",
+    summary:
+      "Led the migration of NZMAI, a mortgage services platform, from Bubble.io to Next.js and Supabase: a new PostgreSQL schema with the legacy data moved across, role-based access, the calculator tools and a Vercel deployment pipeline.",
+  },
+];
 
 /** Newest first. */
 export const qualifications: readonly Qualification[] = [
   {
     institution: "Mission Ready",
     title: "Postgraduate Diploma in AI Product Engineering",
-    year: "Completing 2026",
+    year: "2026 – 2027, in progress",
+    note: "Awarded the AI-Ready Impact Scholarship",
   },
   {
     institution: "Mission Ready",
-    title: "Diploma in Full Stack Development",
+    title: "Full Stack Developer Diploma",
     year: "2025",
   },
   {
     institution: "Victoria University of Wellington",
-    title: "Bachelor of Commerce in Management and Marketing",
+    title: "Bachelor of Commerce in Management, Marketing and Commercial Law",
     year: "2019",
   },
 ];

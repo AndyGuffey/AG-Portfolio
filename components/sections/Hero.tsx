@@ -6,7 +6,7 @@ import { siteConfig } from "@/lib/site";
 
 const snapshot = [
   { term: "Studying", detail: "Postgraduate Diploma in AI Product Engineering" },
-  { term: "Stack", detail: "Next.js · TypeScript · React · Node.js · PostgreSQL" },
+  { term: "Stack", detail: "Next.js · TypeScript · React · Node.js · Supabase/PostgreSQL" },
   { term: "Location", detail: siteConfig.location },
 ];
 
@@ -38,9 +38,10 @@ export function Hero() {
           </h1>
 
           <p className="mt-6 max-w-[52ch] text-base leading-relaxed text-muted md:text-lg">
-            I build web apps and AI tools with Next.js, TypeScript and Node.js.
-            I worked in operations before I wrote code, so I start with how the
-            work actually runs.
+            I build web apps and AI tools with Next.js, TypeScript, React and
+            Supabase. I&rsquo;ve done development placements at Datacom and
+            Riverhorse Technologies, and before that I spent years in operations,
+            so I start with how the work actually runs.
           </p>
 
           <div className="mt-10 flex flex-wrap items-center gap-4">
