@@ -5,13 +5,15 @@ import { FadeInOnScroll } from "@/components/ui/FadeInOnScroll";
 import { featuredProjects, otherProjects, type Project } from "@/lib/projects";
 import { siteConfig } from "@/lib/site";
 
+/** Display order: the running thing first, then the write-up, then the code. */
 const linkLabels = {
+  live: "Visit the live site",
   caseStudy: "Read the case study",
-  live: "Live demo",
   code: "Code",
 } as const;
 
 function ProjectLinks({ project }: { project: Project }) {
+  if (Object.keys(project.links).length === 0) return null;
   return (
     <ul className="flex flex-wrap gap-x-6 gap-y-2 text-sm">
       {(Object.keys(linkLabels) as (keyof typeof linkLabels)[]).map((key) => {
@@ -60,13 +62,17 @@ export function ProjectsSection() {
           eyebrow="Projects"
           headingId="projects-heading"
           title="Things I've built"
-          description="Client work first, with full case studies on the Forward Software site, then smaller projects from my public GitHub."
+          description="Client work first, with case studies on the Forward Software site, then a smaller project from my GitHub."
           className="mb-16 md:mb-24"
         />
 
         <div className="grid grid-cols-1 gap-6 lg:grid-cols-2">
           {featuredProjects.map((project, index) => (
-            <FadeInOnScroll key={project.slug} delayMs={index * 80}>
+            <FadeInOnScroll
+              key={project.slug}
+              delayMs={index * 80}
+              className={project.image ? undefined : "lg:col-span-2"}
+            >
               <article
                 aria-labelledby={`${project.slug}-title`}
                 className="flex h-full flex-col overflow-hidden rounded-[2.5rem] border border-line bg-surface shadow-[0_20px_40px_-15px_rgba(5,7,12,0.6)]"
@@ -111,7 +117,7 @@ export function ProjectsSection() {
           id="more-projects-heading"
           className="mt-20 font-mono text-xs uppercase tracking-[0.2em] text-subtle"
         >
-          More on GitHub
+          Also on GitHub
         </h3>
         <ul
           aria-labelledby="more-projects-heading"

@@ -6,7 +6,7 @@ import { siteConfig } from "@/lib/site";
 
 const snapshot = [
   { term: "Studying", detail: "Postgraduate Diploma in AI Product Engineering" },
-  { term: "Stack", detail: "Next.js · TypeScript · React · Node.js · PostgreSQL" },
+  { term: "Stack", detail: "Next.js · TypeScript · React · Node.js · Supabase/PostgreSQL" },
   { term: "Location", detail: siteConfig.location },
 ];
 
@@ -38,9 +38,10 @@ export function Hero() {
           </h1>
 
           <p className="mt-6 max-w-[52ch] text-base leading-relaxed text-muted md:text-lg">
-            I build web apps and AI tools with Next.js, TypeScript and Node.js.
-            I worked in operations before I wrote code, so I start with how the
-            work actually runs.
+            I build web apps and AI tools with Next.js, TypeScript, React and
+            Supabase. I&rsquo;ve done development placements at Datacom and
+            Riverhorse Technologies, and before that I spent years in operations,
+            so I start with how the work actually runs.
           </p>
 
           <div className="mt-10 flex flex-wrap items-center gap-4">
@@ -65,16 +66,16 @@ export function Hero() {
           </div>
         </div>
 
-        <div className="lg:col-span-4 lg:col-start-9">
+        <div className="mx-auto w-full max-w-md lg:col-span-4 lg:col-start-9 lg:max-w-none">
           <div className="overflow-hidden rounded-[2rem] border border-line bg-surface p-2 shadow-[0_20px_40px_-15px_rgba(5,7,12,0.6)]">
-            <div className="relative aspect-[4/5] overflow-hidden rounded-[1.6rem]">
+            <div className="relative aspect-[4/3] overflow-hidden rounded-[1.6rem] lg:aspect-[4/5]">
               <Image
                 src="/about/andy-guffey.jpg"
                 alt="Black-and-white portrait of Andy Guffey, smiling, in a flannel shirt"
                 fill
                 priority
-                className="object-cover object-top"
-                sizes="(max-width: 1024px) 100vw, 33vw"
+                className="object-cover object-[center_20%] lg:object-top"
+                sizes="(max-width: 1024px) 448px, 33vw"
               />
             </div>
             <dl className="divide-y divide-line px-4 py-2">
