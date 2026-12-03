@@ -35,7 +35,7 @@ export function ExperienceSection() {
           eyebrow="Experience"
           headingId="experience-heading"
           title="From operations to AI product engineering"
-          description="Years inside the systems businesses run on, then development placements and client builds. Now I run Forward Software, my development and technical consulting business."
+          description="Years inside the systems businesses run on, then development placements and client builds. I now take on freelance and contract work as Forward Software."
           layout="aside"
           className="mb-16 md:mb-24"
         />
@@ -71,13 +71,14 @@ export function ExperienceSection() {
           <div className="md:col-span-7 md:col-start-6">
             <div className="rounded-[2rem] border border-line bg-surface p-8">
               <p className="font-mono text-xs uppercase tracking-[0.2em] text-brand">
-                Now
+                Now · Freelance &amp; contract
               </p>
               <p className="mt-2 text-lg font-semibold tracking-tight text-text">
                 {siteConfig.business.name}
               </p>
               <p className="mt-2 text-sm leading-relaxed text-muted">
-                Internal tools, automation and MVPs for NZ businesses and founders.
+                The name I freelance under: internal tools, automation and MVPs
+                for NZ businesses and founders.
               </p>
               <ExternalLink
                 href={siteConfig.business.url}
