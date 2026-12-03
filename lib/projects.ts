@@ -20,8 +20,20 @@ const caseStudy = (slug: string) =>
   `https://www.forwardsoftware.co.nz/work/${slug}`;
 const repo = (name: string) => `https://github.com/AndyGuffey/${name}`;
 
-/** Larger cards with a screenshot. Client work links to its case study. */
+/**
+ * Larger cards, newest first. Client work links to its case study once it has one.
+ * A project without an image shows no media; add one (or a demo video) when it exists.
+ */
 export const featuredProjects: readonly Project[] = [
+  {
+    slug: "lightly-used",
+    label: "Client build · In alpha",
+    name: "Lightly Used",
+    summary:
+      "An equipment rental app for a NZ film and TV lighting hire business, covering the whole job from quote request to GST invoice. Smart Import reads screenshots of quote-request emails with in-browser OCR and matches them to the catalogue, flagging uncertain fields rather than guessing. Postgres row-level security keeps each business's data apart, and a locked availability check prevents double-booking.",
+    tech: ["Next.js 16", "TypeScript", "React 19", "Supabase", "Tailwind CSS", "TanStack Query", "Vitest", "Vercel"],
+    links: {},
+  },
   {
     slug: "nzmai",
     label: "Platform migration · Lead developer",
@@ -50,7 +62,7 @@ export const featuredProjects: readonly Project[] = [
   },
 ];
 
-/** Compact list of public repos. Add `live` when a demo has its own subdomain. */
+/** Mission Ready course projects: a compact list of public repos. Add `live` when a demo has its own subdomain. */
 export const otherProjects: readonly Project[] = [
   {
     slug: "llm-vs-slm-cv-extraction",
