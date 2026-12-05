@@ -6,6 +6,19 @@ export type ProjectLinks = {
   code?: string;
 };
 
+/** A demo video: a silent loop for the card, and the full video with sound. */
+export type ProjectVideo = {
+  id: string;
+  preview: string;
+  previewPoster: string;
+  full: string;
+  poster: string;
+  /** How long the full video runs, e.g. "1:42". */
+  duration: string;
+  /** What the video shows, for screen readers: it has music but no speech. */
+  description: string;
+};
+
 export type Project = {
   slug: string;
   label: string;
@@ -14,6 +27,7 @@ export type Project = {
   tech: readonly string[];
   links: ProjectLinks;
   image?: { src: string; alt: string };
+  video?: ProjectVideo;
 };
 
 const caseStudy = (slug: string) =>
@@ -32,7 +46,17 @@ export const featuredProjects: readonly Project[] = [
     summary:
       "An equipment rental app for a NZ film and TV lighting hire business, covering the whole job from quote request to GST invoice. Smart Import reads screenshots of quote-request emails with in-browser OCR and matches them to the catalogue, flagging uncertain fields rather than guessing. Postgres row-level security keeps each business's data apart, and a locked availability check prevents double-booking.",
     tech: ["Next.js 16", "TypeScript", "React 19", "Supabase", "Tailwind CSS", "TanStack Query", "Vitest", "Vercel"],
-    links: {},
+    links: { caseStudy: caseStudy("lightly-used") },
+    video: {
+      id: "lightly-used-demo",
+      preview: "/work/lightly-used-preview.mp4",
+      previewPoster: "/work/lightly-used-preview-poster.webp",
+      full: "/work/lightly-used-demo.mp4",
+      poster: "/work/lightly-used-poster.webp",
+      duration: "1:42",
+      description:
+        "A walkthrough of Lightly Used on an iPhone, with fictional demo data: the dashboard, the equipment catalogue with photos, a quote-request email screenshotted and read by Smart Import with uncertain items flagged, the quote it creates with GST, the availability check refusing a double booking, the bookings calendar, checking gear out, an invoice, and the same app on a desktop.",
+    },
   },
   {
     slug: "nzmai",

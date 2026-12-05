@@ -17,6 +17,12 @@ describe("profilePageJsonLd", () => {
     for (const url of person.sameAs as string[]) expect(url).toMatch(/^https:\/\//);
   });
 
+  it("points to the Forward Software Organization by its @id", () => {
+    expect((person.worksFor as Record<string, unknown>)["@id"]).toBe(
+      "https://www.forwardsoftware.co.nz/#organization",
+    );
+  });
+
   it("uses absolute URLs for the page and photo", () => {
     expect(person.url).toBe(siteConfig.url);
     expect(person.image).toMatch(new RegExp(`^${siteConfig.url}/`));
