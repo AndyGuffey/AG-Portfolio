@@ -1,6 +1,7 @@
 import Image from "next/image";
 import { SectionHeader } from "@/components/ui/SectionHeader";
 import { ExternalLink } from "@/components/ui/ExternalLink";
+import { ProjectVideo } from "@/components/ui/ProjectVideo";
 import { FadeInOnScroll } from "@/components/ui/FadeInOnScroll";
 import { featuredProjects, otherProjects, type Project } from "@/lib/projects";
 import { siteConfig } from "@/lib/site";
@@ -75,9 +76,14 @@ export function ProjectsSection() {
             >
               <article
                 aria-labelledby={`${project.slug}-title`}
-                className="flex h-full flex-col overflow-hidden rounded-[2.5rem] border border-line bg-surface shadow-[0_20px_40px_-15px_rgba(5,7,12,0.6)]"
+                className={`flex h-full flex-col overflow-hidden rounded-[2.5rem] border border-line bg-surface shadow-[0_20px_40px_-15px_rgba(5,7,12,0.6)] ${project.video ? "lg:grid lg:grid-cols-[1.2fr_1fr]" : ""}`}
               >
-                {project.image ? (
+                {/* A video card spans the row: video on the left, words on the right. */}
+                {project.video ? (
+                  <div className="relative aspect-video border-b border-line lg:aspect-auto lg:min-h-full lg:border-r lg:border-b-0">
+                    <ProjectVideo video={project.video} name={project.name} />
+                  </div>
+                ) : project.image ? (
                   <div className="relative aspect-[16/10] border-b border-line">
                     <Image
                       src={project.image.src}

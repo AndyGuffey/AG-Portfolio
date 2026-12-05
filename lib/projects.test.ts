@@ -1,3 +1,5 @@
+import { existsSync } from "node:fs";
+import { join } from "node:path";
 import { describe, expect, it } from "vitest";
 import { allProjects, featuredProjects, otherProjects } from "@/lib/projects";
 
@@ -27,6 +29,18 @@ describe("projects", () => {
       if (!project.image) continue;
       expect(project.image.src, project.name).toMatch(/^\//);
       expect(project.image.alt.length, project.name).toBeGreaterThan(20);
+    }
+  });
+
+  it("gives every demo video local files and a real description", () => {
+    for (const project of featuredProjects) {
+      if (!project.video) continue;
+      const { preview, previewPoster, full, poster, description } = project.video;
+      for (const src of [preview, previewPoster, full, poster]) {
+        expect(src, project.name).toMatch(/^\/work\//);
+        expect(existsSync(join(process.cwd(), "public", src)), src).toBe(true);
+      }
+      expect(description.length, project.name).toBeGreaterThan(40);
     }
   });
 
