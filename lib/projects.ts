@@ -79,6 +79,16 @@ export const featuredProjects: readonly Project[] = [
       "Checks a whole client file against a financial advice firm's compliance rules, reading PDFs, Word documents and emails, and returns a pass, partial or fail for each step with the quoted evidence behind it.",
     tech: ["React 19", "Node.js", "Express 5", "Gemini API", "Docker"],
     links: { caseStudy: caseStudy("ai-compliance-analyzer") },
+    video: {
+      id: "compliance-assistant-demo",
+      preview: "/work/compliance-assistant-preview.mp4",
+      previewPoster: "/work/compliance-assistant-preview-poster.webp",
+      full: "/work/compliance-assistant-demo.mp4",
+      poster: "/work/compliance-assistant-poster.webp",
+      duration: "0:59",
+      description:
+        "A walkthrough of the Compliance Report Assistant with a made-up client file: five documents go in, the analysis runs (sped up), and the report shows a verdict for each step of the advice process, the overall risk, the gaps with suggested fixes, and the quoted evidence behind each finding, then the same report on a phone.",
+    },
     image: {
       src: "/work/ai-compliance.webp",
       alt: "File review findings for a sample client file: a summary of what the adviser did well and what's missing, and a status for each step of the advice process",

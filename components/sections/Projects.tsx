@@ -68,55 +68,63 @@ export function ProjectsSection() {
         />
 
         <div className="grid grid-cols-1 gap-6 lg:grid-cols-2">
-          {featuredProjects.map((project, index) => (
-            <FadeInOnScroll
-              key={project.slug}
-              delayMs={index * 80}
-              className={project.image ? undefined : "lg:col-span-2"}
-            >
-              <article
-                aria-labelledby={`${project.slug}-title`}
-                className={`flex h-full flex-col overflow-hidden rounded-[2.5rem] border border-line bg-surface shadow-[0_20px_40px_-15px_rgba(5,7,12,0.6)] ${project.video ? "lg:grid lg:grid-cols-[1.2fr_1fr]" : ""}`}
+          {featuredProjects.map((project, index) => {
+            // A project without a screenshot spans the row; with a video, it
+            // sits beside the words. Otherwise the media goes on top.
+            const wide = !project.image;
+            return (
+              <FadeInOnScroll
+                key={project.slug}
+                delayMs={index * 80}
+                className={wide ? "lg:col-span-2" : undefined}
               >
-                {/* A video card spans the row: video on the left, words on the right. */}
-                {project.video ? (
-                  <div className="relative aspect-video border-b border-line lg:aspect-auto lg:min-h-full lg:border-r lg:border-b-0">
-                    <ProjectVideo video={project.video} name={project.name} />
+                <article
+                  aria-labelledby={`${project.slug}-title`}
+                  className={`flex h-full flex-col overflow-hidden rounded-[2.5rem] border border-line bg-surface shadow-[0_20px_40px_-15px_rgba(5,7,12,0.6)] ${wide && project.video ? "lg:grid lg:grid-cols-[1.2fr_1fr]" : ""}`}
+                >
+                  {project.video && wide ? (
+                    <div className="relative aspect-video border-b border-line lg:aspect-auto lg:min-h-full lg:border-r lg:border-b-0">
+                      <ProjectVideo video={project.video} name={project.name} />
+                    </div>
+                  ) : project.video ? (
+                    <div className="relative aspect-video border-b border-line">
+                      <ProjectVideo video={project.video} name={project.name} />
+                    </div>
+                  ) : project.image ? (
+                    <div className="relative aspect-[16/10] border-b border-line">
+                      <Image
+                        src={project.image.src}
+                        alt={project.image.alt}
+                        fill
+                        className="object-cover object-top"
+                        sizes="(max-width: 1024px) 100vw, 50vw"
+                      />
+                    </div>
+                  ) : null}
+                  <div className="flex flex-1 flex-col gap-6 p-8 md:p-10">
+                    <div>
+                      <p className="font-mono text-xs uppercase tracking-[0.2em] text-brand">
+                        {project.label}
+                      </p>
+                      <h3
+                        id={`${project.slug}-title`}
+                        className="mt-3 text-2xl font-semibold tracking-tight text-text"
+                      >
+                        {project.name}
+                      </h3>
+                      <p className="mt-4 max-w-[60ch] text-base leading-relaxed text-muted">
+                        {project.summary}
+                      </p>
+                    </div>
+                    <TechList tech={project.tech} />
+                    <div className="mt-auto">
+                      <ProjectLinks project={project} />
+                    </div>
                   </div>
-                ) : project.image ? (
-                  <div className="relative aspect-[16/10] border-b border-line">
-                    <Image
-                      src={project.image.src}
-                      alt={project.image.alt}
-                      fill
-                      className="object-cover object-top"
-                      sizes="(max-width: 1024px) 100vw, 50vw"
-                    />
-                  </div>
-                ) : null}
-                <div className="flex flex-1 flex-col gap-6 p-8 md:p-10">
-                  <div>
-                    <p className="font-mono text-xs uppercase tracking-[0.2em] text-brand">
-                      {project.label}
-                    </p>
-                    <h3
-                      id={`${project.slug}-title`}
-                      className="mt-3 text-2xl font-semibold tracking-tight text-text"
-                    >
-                      {project.name}
-                    </h3>
-                    <p className="mt-4 max-w-[60ch] text-base leading-relaxed text-muted">
-                      {project.summary}
-                    </p>
-                  </div>
-                  <TechList tech={project.tech} />
-                  <div className="mt-auto">
-                    <ProjectLinks project={project} />
-                  </div>
-                </div>
-              </article>
-            </FadeInOnScroll>
-          ))}
+                </article>
+              </FadeInOnScroll>
+            );
+          })}
         </div>
 
         <h3
