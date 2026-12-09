@@ -25,7 +25,7 @@ export function profilePageJsonLd(): JsonLdNode {
       image: `${siteConfig.url}/about/andy-guffey.jpg`,
       jobTitle: siteConfig.tagline,
       description:
-        "Full-stack developer in Auckland building web apps and AI tools with Next.js, TypeScript, React and Supabase, and completing a Postgraduate Diploma in AI Product Engineering.",
+        "Full-stack & AI developer in Auckland building web apps and AI tools with Next.js, TypeScript, React and Supabase, and completing a Postgraduate Diploma in AI Product Engineering.",
       email: `mailto:${siteConfig.email}`,
       address: {
         "@type": "PostalAddress",
