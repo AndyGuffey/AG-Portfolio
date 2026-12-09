@@ -1,7 +1,7 @@
 export const siteConfig = {
   name: "Andy Guffey",
   url: "https://andyguffey.forwardsoftware.co.nz",
-  tagline: "Full-stack developer",
+  tagline: "Full-stack & AI developer",
   location: "Auckland, NZ",
   email: "andy@forwardsoftware.co.nz",
   gitHubUrl: "https://github.com/AndyGuffey",
