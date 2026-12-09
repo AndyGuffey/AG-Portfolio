@@ -21,7 +21,7 @@ const geistMono = Geist_Mono({
 
 const title = `${siteConfig.name} | ${siteConfig.tagline} in ${siteConfig.location}`;
 const description =
-  "Full-stack developer in Auckland with an operations background. Projects in Next.js, TypeScript, Node.js and AI.";
+  "Full-stack & AI developer in Auckland with an operations background. Projects in Next.js, TypeScript, Node.js and AI.";
 
 export const metadata: Metadata = {
   metadataBase: new URL(siteConfig.url),
